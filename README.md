@@ -88,3 +88,6 @@ Este projeto implementa um sistema de **RAG (Retrieval-Augmented Generation)** r
 
 ---
 Desenvolvido com ❤️ para demonstrar o poder de RAG com Python.
+
+---
+**Autor:** André Garcia Carmona — Engenheiro de Dados Cloud / Backend Python Sênior · [LinkedIn](https://www.linkedin.com/in/andre-garcia-carmona/) · [Portfólio](https://github.com/Carmonaag/Portfolio)
