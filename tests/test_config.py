@@ -23,4 +23,4 @@ def test_config_validation_failure(monkeypatch):
 def test_default_values():
     """Testa se os valores padrão são respeitados."""
     assert Config.QDRANT_PATH == "qdrant_db"
-    assert Config.MODEL_NAME == "llama3-70b-8192"
+    assert Config.MODEL_NAME == "llama-3.3-70b-versatile"

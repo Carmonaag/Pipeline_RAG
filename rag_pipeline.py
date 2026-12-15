@@ -1,7 +1,6 @@
 import os
 import logging
-from typing import List, Optional
-from langchain_community.document_loaders import UnstructuredFileLoader
+from typing import Any, Dict, List
 from langchain.text_splitter import RecursiveCharacterTextSplitter
 from langchain_community.embeddings import FastEmbedEmbeddings
 from langchain_qdrant import Qdrant
@@ -111,13 +110,14 @@ class RAGPipeline:
                     vectors_config=VectorParams(size=vector_size, distance=Distance.COSINE),
                 )
                 
-                # Recria o vector store
+                # Recria o vector store, retriever e a chain para evitar referência obsoleta
                 self.vector_store = Qdrant(
                     client=self.client,
                     collection_name=self.collection_name,
                     embeddings=self.embeddings,
                 )
                 self.retriever = self.vector_store.as_retriever()
+                self.rag_chain = self._create_rag_chain()
                 logger.info("Coleção limpa e recriada com sucesso.")
             except Exception as e:
                 logger.warning(f"Erro ao limpar coleção: {e}")
@@ -157,6 +157,20 @@ class RAGPipeline:
         except Exception as e:
             logger.error(f"Erro ao processar e adicionar documentos ao banco vetorial: {e}")
             raise
+
+    def get_collection_stats(self) -> Dict[str, Any]:
+        """Retorna estatísticas básicas da coleção indexada no Qdrant."""
+        try:
+            info = self.client.get_collection(collection_name=self.collection_name)
+            points_count = getattr(info, "points_count", 0) or 0
+        except Exception as e:
+            logger.warning(f"Não foi possível obter estatísticas da coleção '{self.collection_name}': {e}")
+            points_count = 0
+        return {
+            "collection_name": self.collection_name,
+            "model_name": config.MODEL_NAME,
+            "points_count": points_count,
+        }
 
     def answer(self, question: str) -> str:
         """Recebe uma pergunta e retorna uma resposta."""
