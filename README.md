@@ -31,8 +31,8 @@ Este projeto implementa um sistema de **RAG (Retrieval-Augmented Generation)** r
 
 1.  Clone o repositório:
     ```bash
-    git clone https://github.com/seu-usuario/pipeline-rag.git
-    cd pipeline-rag
+    git clone https://github.com/Carmonaag/Pipeline_RAG.git
+    cd Pipeline_RAG
     ```
 
 2.  Crie e ative um ambiente virtual (recomendado):
